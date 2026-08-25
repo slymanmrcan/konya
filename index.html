@@ -2,107 +2,204 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Konya merkez ve Meram hattındaki türbeler, din büyüklerinin mezarları ve tarihî ziyaret noktaları için kaynaklı statik rehber." />
-  <meta name="theme-color" content="#12251f" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Konya merkez ve Meram hattındaki türbeler, âlimler ve ziyaret noktaları için sade rehber." />
+  <meta name="theme-color" content="#10231c" />
   <title>Konya Ziyaret Rehberi</title>
+  
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Cormorant Garamond & Amiri (Arapça Hat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Üst Header: Sadece 2 Menü Öğesi ve Tema Butonu -->
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Konya Ziyaret Rehberi ana sayfa">
-      <span class="brand-mark" aria-hidden="true">✦</span>
-      <span><strong>Konya</strong><small>Ziyaret Rehberi</small></span>
-    </a>
-    <nav class="top-nav" aria-label="Ana menü">
-      <a href="#rota">Rotalar</a>
-      <a href="#yerler">Ziyaret noktaları</a>
-      <a href="#notlar">Notlar</a>
-    </nav>
-    <button id="themeToggle" class="icon-btn" type="button" aria-label="Tema değiştir">◐</button>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ana sayfa">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <div class="brand-titles">
+          <strong>Konya</strong>
+          <small>Ziyaret Rehberi</small>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Ana Menü">
+        <a href="#rotalar">Rotalar</a>
+        <a href="#adab">Âdâb & Duâ</a>
+      </nav>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Tema değiştir">
+        <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+        <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero section-shell">
-      <div class="hero-copy">
-        <p class="eyebrow">KONYA · MERKEZDEN MERAM’A</p>
-        <h1>Şehrin <em>manevî hafızasını</em><br />adım adım ziyaret et.</h1>
-        <p class="hero-lead">Türbeler, tarihî mezarlar ve önemli şahsiyetler. Kısa bilgi, kaynak, konum ve ziyaret takibi tek sayfada.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#rota">Rotayı başlat</a>
-          <a class="btn btn-ghost" href="#yerler">Tüm noktaları gör</a>
-        </div>
+  <!-- Ana İçerik: Tek Akış Halinde Aşağı Kayar -->
+  <main id="top" class="main-wrapper">
+    
+    <!-- Giriş Başlığı -->
+    <section class="hero-section">
+      <p class="eyebrow">KONYA · MERKEZ VE MERAM</p>
+      <h1>Şehrin <em>manevî hafızasını</em> adım adım keşfet.</h1>
+      <p class="hero-sub">Türbeler, tarihî kabirler, âlimler ve mutasavvıflar. Kısa biyografiler ve harita konumları.</p>
+    </section>
+
+    <!-- Arama ve Kategori Filtresi -->
+    <section class="filter-section">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="İsim, şahsiyet veya bölge ara…" autocomplete="off" />
+        <button id="searchClearBtn" class="search-clear-btn" type="button" aria-label="Temizle" hidden>✕</button>
       </div>
-      <div class="hero-panel" aria-label="Rehber özeti">
-        <div class="ornament" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
-        <p>Bu rehberde</p>
-        <div class="hero-stat"><strong id="placeCount">—</strong><span>ziyaret noktası</span></div>
-        <div class="hero-stat"><strong id="featuredCount">—</strong><span>ana rota durağı</span></div>
-        <div class="hero-stat"><strong>2</strong><span>hazır rota</span></div>
-        <p class="micro">Biyografik veya konumsal bilgi doğrulanmadığında kart üzerinde açıkça belirtilir.</p>
+
+      <div class="filter-pills" role="group" aria-label="Kategori filtreleri">
+        <button class="pill-btn is-active" data-filter="all" type="button">Tümü (<span id="countAll">24</span>)</button>
+        <button class="pill-btn" data-filter="merkez" type="button">Merkez Rotası (<span id="countMerkez">5</span>)</button>
+        <button class="pill-btn" data-filter="meram" type="button">Meram Rotası (<span id="countMeram">5</span>)</button>
+        <button class="pill-btn" data-filter="ek" type="button">Ek Duraklar (<span id="countEk">14</span>)</button>
       </div>
     </section>
 
-    <section id="rota" class="routes section-shell">
-      <div class="section-heading">
-        <div><p class="eyebrow">ÖNERİLEN SIRA</p><h2>İki parçalı ziyaret planı</h2></div>
-        <p>İlk rota merkezde yoğun ve yürümeye uygun. İkinci rota Meram yönüne uzanıyor; araçla daha rahat.</p>
+    <!-- 1. ZİYARET NOKTALARI (TEK SIRA LİSTE) -->
+    <section id="yerler" class="content-section">
+      <div class="section-head">
+        <h2>Ziyaret Noktaları</h2>
+        <span id="placesResultCount" class="result-count">24 durak</span>
       </div>
-      <div id="routeGrid" class="route-grid"></div>
+
+      <div id="placesList" class="places-list"></div>
+
+      <div id="emptyState" class="empty-box" hidden>
+        <p>Aramanızla eşleşen ziyaret noktası bulunamadı.</p>
+        <button id="resetFiltersBtn" class="btn-text" type="button">Filtreyi Temizle</button>
+      </div>
     </section>
 
-    <section id="yerler" class="places-section section-shell">
-      <div class="section-heading places-heading">
-        <div><p class="eyebrow">ENVANTER</p><h2>Ziyaret noktaları</h2></div>
-        <div class="progress-card"><span>Ziyaret durumu</span><strong><b id="visitedCount">0</b> / <b id="totalCount">0</b></strong><div class="progress-track"><i id="progressBar"></i></div></div>
+    <!-- 2. ROTALAR -->
+    <section id="rotalar" class="content-section">
+      <div class="section-head">
+        <p class="eyebrow">ÖNERİLEN SIRA</p>
+        <h2>Ziyaret Rotaları</h2>
+        <p class="section-desc">Tarihî akış ve yakınlığa göre sıralanmış iki ana gezi planı.</p>
       </div>
 
-      <div class="toolbar">
-        <label class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="İsim, bölge veya şahsiyet ara…" autocomplete="off" />
-        </label>
-        <div class="filters" role="group" aria-label="Filtreler">
-          <button class="filter-btn is-active" data-filter="all" type="button">Tümü</button>
-          <button class="filter-btn" data-filter="merkez" type="button">Merkez rotası</button>
-          <button class="filter-btn" data-filter="meram" type="button">Meram rotası</button>
-          <button class="filter-btn" data-filter="ek" type="button">Ek duraklar</button>
-          <button class="filter-btn" data-filter="visited" type="button">Ziyaret ettiklerim</button>
-        </div>
-      </div>
-
-      <div id="placesGrid" class="places-grid" aria-live="polite"></div>
-      <p id="emptyState" class="empty-state" hidden>Bu filtreyle eşleşen ziyaret noktası bulunamadı.</p>
+      <div id="routesList" class="routes-list"></div>
     </section>
 
-    <section id="notlar" class="notes section-shell">
-      <div class="note-card note-main">
-        <p class="eyebrow">KULLANIM NOTU</p>
-        <h2>Konumlarda tahmin yok.</h2>
-        <p>Adres açık biçimde doğrulanmışsa kartta adres gösteriliyor. Kesin sokak adresi doğrulanmamış eski türbelerde ise buton Google Maps’te yalnızca yer adını arıyor. Böylece yanlış koordinat üretmek yerine seni güncel harita sonucuna bırakıyor.</p>
+    <!-- 3. ÂDÂB & MEZARLIK DUÂLARI -->
+    <section id="adab" class="content-section">
+      <div class="section-head">
+        <p class="eyebrow">ZİYARET REHBERİ</p>
+        <h2>Ziyaret Âdâbı ve Duâlar</h2>
       </div>
-      <div class="note-card">
-        <span class="status verified">Doğrulanmış konum</span>
-        <h3>Adres veya belirgin yer bilgisi var</h3>
-        <p>Resmî kurum veya güvenilir yerel kaynakta konum/adres bilgisi açıkça bulunuyor.</p>
-      </div>
-      <div class="note-card">
-        <span class="status search">Haritada isimle ara</span>
-        <h3>Kesin adres yazılmadı</h3>
-        <p>Türbenin varlığı kaynaklı; fakat bu sürümde sokak seviyesinde adres doğrulanmadı.</p>
+
+      <div class="adab-cards">
+        
+        <!-- 1. Hadis-i Şerif Kabir Giriş Selâmı -->
+        <article class="adab-card dua-card">
+          <div class="card-badge-header">
+            <span class="tag featured">1. Sünnet-i Seniyye Selâmı</span>
+          </div>
+          <h3>Kabristana Girince Okunacak Nebevî Selâm</h3>
+          
+          <div class="arabic-text" dir="rtl" lang="ar">
+            السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ
+          </div>
+
+          <div class="dua-block">
+            <strong>Okunuşu:</strong>
+            <p>"Esselâmü aleyküm ehled-diyâri minel-mü'minîne vel-müslimîn, ve innâ inşâallāhu le-lâhikûn, es'elullāhe lenâ ve lekümül-âfiyeh."</p>
+          </div>
+
+          <div class="dua-block">
+            <strong>Anlamı:</strong>
+            <p>"Selâm size ey bu diyarın mü'min ve müslüman sakinleri! Şüphesiz biz de inşallah sizlere katılacağız. Allah’tan hem kendimiz hem de sizin için afiyet (esenlik ve bağışlanma) dilerim."</p>
+          </div>
+        </article>
+
+        <!-- 2. Tefekkür ve İbret Selâmı -->
+        <article class="adab-card dua-card">
+          <div class="card-badge-header">
+            <span class="tag">2. Tefekkür & İbret Selâmı</span>
+          </div>
+          <h3>Kabir Başında Okunacak Selâm</h3>
+          
+          <div class="arabic-text" dir="rtl" lang="ar">
+            السَّلَامُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ وَإِنَّا بِكُمْ لَاحِقُونَ وَإِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ لَقَدْ أَصَبْتُمْ خَيْرًا بَجِيلًا وَسَبَقْتُمْ شَرًّا طَوِيلًا
+          </div>
+
+          <div class="dua-block">
+            <strong>Okunuşu:</strong>
+            <p>"Esselâmü aleyküm dâre kavmin mü'minîn ve innâ biküm lâhikûn ve innâ lillâhi ve innâ ileyhi râciûn lekad esabtüm hayran becîlen ve sebaktüm şerran tavîlâ."</p>
+          </div>
+
+          <div class="dua-block">
+            <strong>Anlamı:</strong>
+            <p>"Selâm size ey mü'minler yurdunun sakinleri! Şüphesiz biz de size katılacağız. Biz Allah'a aidiz ve muhakkak O'na döneceğiz. Doğrusu siz büyük bir hayra kavuştunuz ve uzun bir şerri geride bıraktınız."</p>
+          </div>
+        </article>
+
+        <!-- 3. Kabir Ehli İçin Rahmet ve Nur Duâsı -->
+        <article class="adab-card dua-card">
+          <div class="card-badge-header">
+            <span class="tag">3. Kabir Ehline Mağfiret Duâsı</span>
+          </div>
+          <h3>Kabirleri Aydınlatan Rahmet ve Nur Duâsı</h3>
+          
+          <div class="arabic-text" dir="rtl" lang="ar">
+            اللَّهُمَّ رَبَّ هَذِهِ الْأَجْسَادِ الْبَالِيَةِ، وَالْعِظَامِ النَّخِرَةِ، خَرَجَتْ مِنَ الدُّنْيَا وَهِيَ بِكَ مُؤْمِنَةٌ، فَبَلِّغْ إِلَيْهَا رَوْحًا مِنْكَ وَسَلَامًا مِنَّا، اللَّهُمَّ رَوِّحْ أَرْوَاحَهُمْ بِرُوحِ لَا إِلٰهَ إِلَّا اللَّهُ، وَنَوِّرْ قُبُورَهُمْ بِنُورِ مُحَمَّدٍ رَسُولِ اللَّهِ.
+          </div>
+
+          <div class="dua-block">
+            <strong>Okunuşu:</strong>
+            <p>"Allāhümme Rabbe hâzihil-ecsâdil-bâliyeti vel-izâmin-nahireti, haracet mined-dünyâ ve hiye bike mü'minetün, fe-belliğ ileyhâ ravhan minke ve selâmen minnâ. Allāhümme ravvih ervâhahüm bi-rûhi Lâ ilâhe illallāh, ve nevvir kubûrahüm bi-nûri Muhammedin Resûlillāh."</p>
+          </div>
+
+          <div class="dua-block">
+            <strong>Anlamı:</strong>
+            <p>"Ey şu çürümüş bedenlerin ve dağılmış kemiklerin Rabbi olan Allah’ım! Onlar dünyadan Sana inanmış mü'minler olarak çıktılar. Şimdi onlara katından bir rahmet ve bizden bir selâm ulaştır. Allah’ım! Ruhlarını 'Lâ ilâhe illallâh'ın esintisiyle ferahlat, kabirlerini Muhammed Resûlullâh’ın nuruyla aydınlat."</p>
+          </div>
+        </article>
+
+        <!-- Ziyaret Âdâbı Maddeleri -->
+        <article class="adab-card">
+          <h3>Ziyaret Âdâbı</h3>
+          <ul class="adab-list">
+            <li>Kabre ayak ucu tarafından yaklaşılır ve selâm verilir.</li>
+            <li>Kıbleye veya kabre yönelerek Fâtiha, İhlâs, Âyetü'l-Kürsî ve Yâsîn sûreleri okunup sevabı medfun zâta ve geçmişlerin ruhuna bağışlanır.</li>
+            <li>Kabrin üzerine basılmaz ve oturulmaz; türbe duvarlarına bez bağlamak veya mum yakmak gibi hurafe ve bid'atlerden kaçınılır.</li>
+            <li>Kabir başında ahiret tefekkür edilir, huşû ve sükûnet muhafaza edilir.</li>
+          </ul>
+        </article>
+
       </div>
     </section>
+
   </main>
 
-  <footer class="site-footer section-shell">
-    <div><strong>Konya Ziyaret Rehberi</strong><p>Statik, backend gerektirmez. İçerikler kaynak bağlantılarıyla birlikte tutulur.</p></div>
-    <a href="#top">Başa dön ↑</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Konya Ziyaret Rehberi</strong></p>
+      <a href="#top" class="back-top">Yukarı Çık ↑</a>
+    </div>
   </footer>
 
-  <dialog id="detailDialog" class="detail-dialog">
-    <button id="dialogClose" class="dialog-close" type="button" aria-label="Pencereyi kapat">×</button>
-    <div id="dialogContent"></div>
+  <!-- Detay Dialog / Modal Penceresi -->
+  <dialog id="detailDialog" class="detail-modal">
+    <div class="dialog-box">
+      <button id="dialogCloseBtn" class="modal-close" type="button" aria-label="Kapat">✕</button>
+      <div id="dialogBody" class="modal-content"></div>
+    </div>
   </dialog>
 
   <script src="data.js"></script>

@@ -1,20 +1,26 @@
+/**
+ * Konya Ziyaret Rehberi — Sade & Tek Akış Mantığı
+ */
+
 (() => {
   const places = window.KONYA_PLACES || [];
   const routes = window.KONYA_ROUTES || [];
-  const visitedKey = 'konya-ziyaret-visited-v1';
   const themeKey = 'konya-ziyaret-theme-v1';
+
   const state = {
     filter: 'all',
-    query: '',
-    visited: new Set(JSON.parse(localStorage.getItem(visitedKey) || '[]'))
+    query: ''
   };
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const placesGrid = $('#placesGrid');
+
+  const placesList = $('#placesList');
   const emptyState = $('#emptyState');
+  const searchInput = $('#searchInput');
+  const searchClearBtn = $('#searchClearBtn');
   const dialog = $('#detailDialog');
-  const dialogContent = $('#dialogContent');
+  const dialogBody = $('#dialogBody');
 
   const escapeHtml = (value = '') => String(value)
     .replaceAll('&', '&amp;')
@@ -34,142 +40,244 @@
     return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&waypoints=${encodeURIComponent(waypoints)}`;
   }
 
-  function renderRoutes() {
-    $('#routeGrid').innerHTML = routes.map((route, index) => {
-      const steps = route.ids.map(id => places.find(p => p.id === id)).filter(Boolean);
-      return `
-        <article class="route-card">
-          <div class="route-card-head">
-            <div style="display:flex;gap:16px">
-              <span class="route-number">0${index + 1}</span>
-              <div><h3>${escapeHtml(route.title)}</h3><p>${escapeHtml(route.subtitle)}</p></div>
-            </div>
-            <span class="route-mode">${escapeHtml(route.mode)}</span>
-          </div>
-          <ol class="route-steps">${steps.map(p => `<li>${escapeHtml(p.name)}</li>`).join('')}</ol>
-          <div class="route-actions">
-            <a class="route-link" href="${routeUrl(route.ids)}" target="_blank" rel="noopener noreferrer">Google Maps’te rotayı aç ↗</a>
-          </div>
-        </article>`;
-    }).join('');
-  }
-
-  function visiblePlaces() {
+  // Filtrelenmiş Liste
+  function getFilteredPlaces() {
     const query = state.query.trim().toLocaleLowerCase('tr-TR');
+    
     return places.filter(place => {
-      const filterPass = state.filter === 'all'
-        || (state.filter === 'visited' ? state.visited.has(place.id) : place.route === state.filter);
+      const filterPass = state.filter === 'all' || place.route === state.filter;
       if (!filterPass) return false;
       if (!query) return true;
-      const haystack = `${place.name} ${place.person} ${place.area} ${place.type} ${place.short}`.toLocaleLowerCase('tr-TR');
+      const haystack = `${place.name} ${place.person} ${place.area} ${place.type} ${place.short} ${place.detail} ${place.address}`.toLocaleLowerCase('tr-TR');
       return haystack.includes(query);
     });
   }
 
+  // Ziyaret Kartlarını Render Etme (Tek Sütun Ferah Liste)
   function renderPlaces() {
-    const list = visiblePlaces();
+    const list = getFilteredPlaces();
     emptyState.hidden = list.length > 0;
-    placesGrid.innerHTML = list.map(place => {
-      const visited = state.visited.has(place.id);
+    
+    const countLabel = $('#placesResultCount');
+    if (countLabel) {
+      countLabel.textContent = `${list.length} durak listeleniyor`;
+    }
+
+    placesList.innerHTML = list.map(place => {
       return `
-        <article class="place-card ${visited ? 'is-visited' : ''}" data-id="${place.id}">
-          <div class="card-top">
-            <div>
-              <div class="card-kicker">
-                <span class="badge">${escapeHtml(place.type)}</span>
-                ${place.featured ? '<span class="badge featured">Ana rota</span>' : ''}
-              </div>
-            </div>
-            <button class="visit-toggle" type="button" data-visit="${place.id}" title="${visited ? 'Ziyaret işaretini kaldır' : 'Ziyaret edildi olarak işaretle'}" aria-label="${visited ? 'Ziyaret işaretini kaldır' : 'Ziyaret edildi olarak işaretle'}">${visited ? '✓' : '+'}</button>
+        <article class="place-item-card" data-id="${place.id}">
+          <div class="card-top-row">
+            <span class="tag">${escapeHtml(place.type)}</span>
+            ${place.featured ? '<span class="tag featured">✦ Ana Durak</span>' : ''}
+            <span class="tag">📍 ${escapeHtml(place.area)}</span>
           </div>
-          <h3>${escapeHtml(place.name)}</h3>
-          <p class="person">${escapeHtml(place.person)}</p>
-          <p class="short">${escapeHtml(place.short)}</p>
-          <div class="location-line">${escapeHtml(place.address)}</div>
-          <div class="card-actions">
-            <button type="button" data-detail="${place.id}">Detay</button>
-            <a class="map-link" href="${mapsSearchUrl(place.mapsQuery)}" target="_blank" rel="noopener noreferrer">Konumu aç ↗</a>
+
+          <h3 class="card-title">${escapeHtml(place.name)}</h3>
+          <p class="card-person">${escapeHtml(place.person)}</p>
+          <p class="card-desc">${escapeHtml(place.short)}</p>
+
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>${escapeHtml(place.address)}</span>
+          </div>
+
+          <div class="card-actions-row">
+            <a class="btn-map" href="${mapsSearchUrl(place.mapsQuery)}" target="_blank" rel="noopener noreferrer">
+              <span>📍 Google Maps'te Aç</span>
+            </a>
+            <button class="btn-detail" type="button" data-detail="${place.id}">
+              <span>📖 Detay & Bilgi</span>
+            </button>
           </div>
         </article>`;
     }).join('');
-    updateProgress();
+
+    updateCounts();
   }
 
-  function updateProgress() {
-    const count = state.visited.size;
-    $('#visitedCount').textContent = count;
-    $('#totalCount').textContent = places.length;
-    $('#progressBar').style.width = `${places.length ? (count / places.length) * 100 : 0}%`;
+  // Rotaları Render Etme
+  function renderRoutes() {
+    const routesList = $('#routesList');
+    if (!routesList) return;
+
+    routesList.innerHTML = routes.map((route, index) => {
+      const steps = route.ids.map(id => places.find(p => p.id === id)).filter(Boolean);
+      return `
+        <article class="route-card">
+          <div class="route-head">
+            <div>
+              <h3>0${index + 1}. ${escapeHtml(route.title)}</h3>
+              <p>${escapeHtml(route.subtitle)}</p>
+            </div>
+            <span class="route-mode">${escapeHtml(route.mode)}</span>
+          </div>
+
+          <ol class="route-ol">
+            ${steps.map(p => `
+              <li>
+                <strong>${escapeHtml(p.name)}</strong>
+                <span>(${escapeHtml(p.person)})</span>
+              </li>
+            `).join('')}
+          </ol>
+
+          <a class="route-btn" href="${routeUrl(route.ids)}" target="_blank" rel="noopener noreferrer">
+            <span>🗺️ Google Maps'te Tüm Rotayı Başlat ↗</span>
+          </a>
+        </article>
+      `;
+    }).join('');
   }
 
-  function toggleVisited(id) {
-    if (state.visited.has(id)) state.visited.delete(id);
-    else state.visited.add(id);
-    localStorage.setItem(visitedKey, JSON.stringify([...state.visited]));
-    renderPlaces();
+  // Filtre Sayılarını Güncelleme
+  function updateCounts() {
+    const total = places.length;
+    const countAll = $('#countAll');
+    if (countAll) countAll.textContent = total;
+
+    const countMerkez = $('#countMerkez');
+    if (countMerkez) countMerkez.textContent = places.filter(p => p.route === 'merkez').length;
+
+    const countMeram = $('#countMeram');
+    if (countMeram) countMeram.textContent = places.filter(p => p.route === 'meram').length;
+
+    const countEk = $('#countEk');
+    if (countEk) countEk.textContent = places.filter(p => p.route === 'ek').length;
   }
 
+  // Detay Modal Penceresi
   function openDetail(id) {
     const place = places.find(p => p.id === id);
-    if (!place) return;
-    const statusLabel = place.locationStatus === 'verified' ? 'Doğrulanmış konum bilgisi' : 'Haritada isimle arama';
-    dialogContent.innerHTML = `
-      <div class="dialog-body">
-        <span class="badge ${place.featured ? 'featured' : ''}">${escapeHtml(place.type)}</span>
-        <h2>${escapeHtml(place.name)}</h2>
-        <div class="dialog-person">${escapeHtml(place.person)}</div>
-        <p class="detail">${escapeHtml(place.detail)}</p>
-        <p class="dialog-note">${escapeHtml(place.note)}</p>
-        <div class="dialog-meta">
-          <div><span>Bölge</span><strong>${escapeHtml(place.area)}</strong></div>
-          <div><span>Konum durumu</span><strong>${escapeHtml(statusLabel)}</strong></div>
-          <div style="grid-column:1/-1"><span>Adres / tarif</span><strong>${escapeHtml(place.address)}</strong></div>
-        </div>
-        <div class="dialog-links">
-          <a href="${mapsSearchUrl(place.mapsQuery)}" target="_blank" rel="noopener noreferrer">Google Maps’te aç ↗</a>
-          <a href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noopener noreferrer">Kaynağı gör ↗</a>
-        </div>
-      </div>`;
+    if (!place || !dialog || !dialogBody) return;
+
+    dialogBody.innerHTML = `
+      <div class="card-top-row">
+        <span class="tag">${escapeHtml(place.type)}</span>
+        ${place.featured ? '<span class="tag featured">✦ Ana Durak</span>' : ''}
+        <span class="tag">📍 ${escapeHtml(place.area)}</span>
+      </div>
+
+      <h2>${escapeHtml(place.name)}</h2>
+      <div class="modal-person">${escapeHtml(place.person)}</div>
+
+      <p class="modal-detail">${escapeHtml(place.detail)}</p>
+
+      ${place.note ? `<div class="modal-note"><strong>Not:</strong> ${escapeHtml(place.note)}</div>` : ''}
+
+      <div class="modal-address"><strong>Adres:</strong> ${escapeHtml(place.address)}</div>
+
+      <div class="modal-actions">
+        <a class="btn-primary-link" href="${mapsSearchUrl(place.mapsQuery)}" target="_blank" rel="noopener noreferrer">
+          <span>📍 Haritada Aç ↗</span>
+        </a>
+        <a class="btn-secondary-link" href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+          <span>🏛️ Resmî Kaynak ↗</span>
+        </a>
+      </div>
+    `;
+
     dialog.showModal();
   }
 
+  function closeDetail() {
+    if (dialog && dialog.open) dialog.close();
+  }
+
+  // Tema Yönetimi
   function initTheme() {
     const saved = localStorage.getItem(themeKey);
-    if (saved) document.documentElement.dataset.theme = saved;
-    $('#themeToggle').addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem(themeKey, next);
-    });
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = saved || (prefersDark ? 'dark' : 'light');
+    
+    document.documentElement.dataset.theme = initialTheme;
+
+    const toggleBtn = $('#themeToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem(themeKey, next);
+      });
+    }
   }
 
+  // Olay Dinleyicileri
   function bindEvents() {
-    $('#searchInput').addEventListener('input', (event) => {
-      state.query = event.target.value;
-      renderPlaces();
+    // Arama
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        if (searchClearBtn) searchClearBtn.hidden = !state.query;
+        renderPlaces();
+      });
+    }
+
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        searchClearBtn.hidden = true;
+        renderPlaces();
+        searchInput.focus();
+      });
+    }
+
+    // Filtre Butonları
+    $$('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.pill-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.filter = btn.dataset.filter || 'all';
+        renderPlaces();
+      });
     });
-    $$('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
-      $$('.filter-btn').forEach(b => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      state.filter = btn.dataset.filter;
-      renderPlaces();
-    }));
-    placesGrid.addEventListener('click', (event) => {
-      const visit = event.target.closest('[data-visit]');
-      const detail = event.target.closest('[data-detail]');
-      if (visit) toggleVisited(visit.dataset.visit);
-      if (detail) openDetail(detail.dataset.detail);
+
+    // Filtre Sıfırla
+    const resetFiltersBtn = $('#resetFiltersBtn');
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', () => {
+        state.query = '';
+        state.filter = 'all';
+        if (searchInput) searchInput.value = '';
+        if (searchClearBtn) searchClearBtn.hidden = true;
+        $$('.pill-btn').forEach(b => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+        renderPlaces();
+      });
+    }
+
+    // Detay Tıklaması
+    placesList.addEventListener('click', (e) => {
+      const detailBtn = e.target.closest('[data-detail]');
+      if (detailBtn) {
+        openDetail(detailBtn.dataset.detail);
+      }
     });
-    $('#dialogClose').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
+
+    // Modal Kapatma
+    const closeBtn = $('#dialogCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeDetail);
+    if (dialog) {
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) closeDetail();
+      });
+    }
   }
 
-  $('#placeCount').textContent = places.length;
-  $('#featuredCount').textContent = places.filter(p => p.featured).length;
+  // PWA Service Worker
+  function registerServiceWorker() {
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  // Başlat
   initTheme();
-  renderRoutes();
   bindEvents();
+  renderRoutes();
   renderPlaces();
+  registerServiceWorker();
 })();

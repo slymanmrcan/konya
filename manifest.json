@@ -1,0 +1,17 @@
+{
+  "name": "Konya Ziyaret Rehberi",
+  "short_name": "Konya Rehber",
+  "description": "Konya merkez ve Meram hattındaki türbeler, din büyüklerinin mezarları ve tarihî ziyaret noktaları için mobil rehber.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1714",
+  "theme_color": "#11261f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
