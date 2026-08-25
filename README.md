@@ -1,6 +1,7 @@
 # Konya Ziyaret Rehberi
 
 Backend gerektirmeyen statik site.
+https://konya.is-app.com
 
 ## Dosyalar
 
