@@ -1,3 +1,14 @@
+// GÜNCELLEME NOTLARI (bu turda değişenler):
+// - atesbaz: adres netleşti (Orgeneral Tural Mah., Meram), locationStatus: verified oldu
+// - tavusbaba: adres netleşti (Yorgancı Mah., Tavus Baba Sk.), kimlik belirsizliği notunda güçlendirildi
+// - ickaraaslan (yeni id): eski "kalenderhane" kaydından AYRILDI, çünkü Kalender Baba (Ebubekir Niksârî)
+//   ile Kesikbaş aslında bitişik ama FARKLI iki kümbet — tek kayıtta birleştirmek yanlıştı
+// - kesikbas (yeni ayrı kayıt): kimliği meçhul, Şems-i Tebrizî'nin kesik baş makamı olduğuna dair
+//   alternatif bir rivayet de var, bunu ayrıca not ettim
+// - ic-karaaslan-turbesi: tam adres bulundu (Şemsitebrizi Mah., Yeşilgözler Sk. No:5), verified oldu
+// - musalla-peygamberler (yeni kayıt): senin istediğin "peygamber" konusu — ama dürüstçe söylüyorum,
+//   tek tek bulunabilecek bir mezar yok, sadece genel bir mezarlık alanı ve isim rivayeti var
+
 window.KONYA_PLACES = [
   {
     id: 'mevlana',
@@ -11,10 +22,10 @@ window.KONYA_PLACES = [
     address: 'Aziziye Mahallesi, Mevlâna Cd. No:1, Karatay / Konya',
     mapsQuery: 'Mevlana Müzesi Konya',
     short: 'Konya’daki Mevlevîliğin ana merkezi ve Mevlâna’nın türbesinin bulunduğu dergâh.',
-    detail: 'Konya Büyükşehir Belediyesi kaynaklarında Mevlâna Dergâhı’nın 1274 yılında baldaken olarak inşa edildiği, zaman içinde genişletildiği ve 1926 yılında müze olarak açıldığı belirtilir. Mevlâna’nın naaşının bulunduğu türbe, yapının merkezidir.',
+    detail: 'Türbe 1274 yılında baldaken olarak inşa edildi (mimar Tebrizli Bedreddin), 1926\'da müze olarak açıldı, 1954\'te bugünkü adını aldı. Mevlâna\'nın babası Sultân-ül Ulemâ, oğlu Sultan Veled ve Hüsameddin Çelebi de aynı kompleks içinde medfun.',
     note: 'Dergâh içinde Mevlâna’nın ailesi ve Mevlevî geleneğinin çeşitli isimlerine ait sandukalar da bulunur.',
-    sourceLabel: 'Kültür Portalı / Konya Büyükşehir',
-    sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/konya/gezilecekyer/mevlna-muzesi'
+    sourceLabel: 'TDV İslam Ansiklopedisi / Kültür Portalı',
+    sourceUrl: 'https://islamansiklopedisi.org.tr/mevlana-muzesi'
   },
   {
     id: 'ucler',
@@ -28,7 +39,7 @@ window.KONYA_PLACES = [
     address: 'Mevlâna Müzesi’nin güneyi, Aslanlıkışla / Topraklık aksı, Karatay / Konya',
     mapsQuery: 'Üçler Mezarlığı Konya',
     short: 'Mevlâna Dergâhı’nın hemen güneyindeki tarihî mezarlık; çok sayıda âlim ve Mevlevî şahsiyet burada medfundur.',
-    detail: 'Konyapedia’nın Konya Envanteri ve ilgili kaynaklara dayanan maddesinde Hacı Veyiszade Mustafa Sabri Kurucu Efendi, Tahir Büyükkörükçü, Mevlâna soyuna mensup Çelebiler ve başka tanınmış isimlerin burada medfun olduğu belirtilir.',
+    detail: 'Hacı Veyiszade Mustafa Sabri Kurucu Efendi, Tahir Büyükkörükçü, Mevlâna soyuna mensup Çelebiler ve başka tanınmış isimler burada medfundur.',
     note: 'Tek bir türbe değil; ziyaret noktaları mezarlığın içinde dağınıktır.',
     sourceLabel: 'Konyapedia · Üçler Mezarlığı',
     sourceUrl: 'https://www.konyapedia.com/makale/3686/ucler-mezarligi'
@@ -45,10 +56,10 @@ window.KONYA_PLACES = [
     address: 'Mevlâna Caddesi, Şerafettin Camii güney cephesi, Konya',
     mapsQuery: 'Şerafettin Camii Konya',
     short: 'Şerâfeddin Camii’nin güneyinde bulunan tarihî türbe.',
-    detail: 'Kültür Portalı’na göre cami XII. yüzyılda Şeyh Şerâfeddin tarafından yaptırılmıştır. 20. yüzyıl başlarında yıkılan türbe, Vakıflar Bölge Müdürlüğü tarafından 2010 yılında yeniden yaptırılmıştır.',
-    note: 'Bugünkü türbe yapısı yeniden inşa edilmiştir.',
-    sourceLabel: 'T.C. Kültür Portalı',
-    sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/konya/gezilecekyer/serfeddin-cmii'
+    detail: 'Cami 12. yüzyılda Şeyh Şerâfeddin tarafından yaptırıldı. Orijinal türbe 1924-25\'te "yeşil alan açma" gerekçesiyle belediye tarafından dinamitle yıkıldı; bugünkü yapı 2010\'da Vakıflar Bölge Müdürlüğü tarafından özgün planına uygun olarak yeniden inşa edildi — yani tarihi doku değil, yeniden yapım.',
+    note: 'Bugünkü türbe yapısının kendisi tarihi bir eser değil; yeniden inşa edilmiş.',
+    sourceLabel: 'T.C. Konya Valiliği / Tarih Gezisi',
+    sourceUrl: 'https://www.konya.gov.tr/serfeddin-cmii'
   },
   {
     id: 'sems',
@@ -62,15 +73,15 @@ window.KONYA_PLACES = [
     address: 'Şems Caddesi, Şems Parkı, Konya',
     mapsQuery: 'Şems-i Tebrizi Türbesi Konya',
     short: 'Mevlâna’nın hayatında belirleyici yeri olan Şems-i Tebrizî’ye nispet edilen türbe ve mescit.',
-    detail: 'Kültür Portalı, türbenin Alâaddin Tepesi’nin doğusunda bulunduğunu ve kubbe altındaki sandukada Şems-i Tebrizî’nin naaşının bulunduğunun kabul edildiğini belirtir.',
-    note: 'Kaynaklarda “burada medfun bulunduğu kabul edilmektedir” ifadesi kullanılır; bu yüzden sitede kesinlik iddiası yapılmamıştır.',
+    detail: 'Türbenin Alâaddin Tepesi’nin doğusunda bulunduğu ve kubbe altındaki sandukada Şems-i Tebrizî’nin naaşının bulunduğunun "kabul edildiği" belirtilir — resmi kaynaklar bile kesin demiyor. Ayrıca Kalenderhane Mahallesi\'ndeki "Kesikbaş Türbesi"nin bazı rivayetlerde Şems\'in kesik başının makamı olduğu iddiası da var (bkz. kesikbas kaydı) — iki farklı gelenek birbirini dışlıyor, ikisi de kanıtlanamıyor.',
+    note: '"Burada medfun bulunduğu kabul edilmektedir" ifadesi kasıtlı bir temkin; kesinlik iddiası yok.',
     sourceLabel: 'T.C. Kültür Portalı',
     sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/konya/gezilecekyer/sems-i-tebrz-turbe-ve-cmii'
   },
   {
     id: 'sultanlar',
     name: 'Selçuklu Sultanları Türbesi',
-    person: 'Anadolu Selçuklu sultanları',
+    person: 'I. Mesud, II. Kılıçarslan, I. Gıyaseddin Keyhüsrev, I. Alâeddin Keykubat, II. Gıyaseddin Keyhüsrev, IV. Kılıçarslan, II. Rükneddin Süleyman, III. Gıyaseddin Keyhüsrev',
     type: 'Hanedan Türbesi',
     area: 'Selçuklu · Alâaddin Tepesi',
     route: 'merkez',
@@ -78,11 +89,11 @@ window.KONYA_PLACES = [
     locationStatus: 'verified',
     address: 'Alâaddin Camii avlusu, Alâaddin Tepesi / Konya',
     mapsQuery: 'Alaeddin Camii Sultanlar Türbesi Konya',
-    short: 'Alâaddin Camii avlusunda, Anadolu Selçuklu sultanlarının medfun bulunduğu türbe.',
-    detail: 'Konya Büyükşehir Belediyesi Panorama Konya kaynağı, Alâaddin Camii avlusundaki Sultanlar Türbesi’nde sekiz Selçuklu sultanının medfun bulunduğunu belirtir.',
+    short: 'Alâaddin Camii avlusunda, 8 Anadolu Selçuklu sultanının medfun bulunduğu türbe.',
+    detail: 'Avludaki iki türbeden tamamlanmış olanında (II. Kılıçarslan yaptırdı) 8 sultan sandukası var. İkinci türbe I. İzzeddin Keykavus tarafından başlatılmış ama hiç bitirilmemiş, içinde sanduka yok, kimin için yapıldığı bilinmiyor.',
     note: 'Merkez yürüyüş rotasına kolayca eklenebilir.',
-    sourceLabel: 'Panorama Konya · Büyükşehir Belediyesi',
-    sourceUrl: 'https://panorama.konya.bel.tr/hakkinda.php'
+    sourceLabel: 'TDV İslam Ansiklopedisi / T.C. Konya Valiliği',
+    sourceUrl: 'https://islamansiklopedisi.org.tr/alaeddin-camii--konya'
   },
   {
     id: 'konevi',
@@ -96,7 +107,7 @@ window.KONYA_PLACES = [
     address: 'Şeyh Sadrettin Mahallesi, Konevi Camii avlusu, Meram / Konya',
     mapsQuery: 'Sadreddin Konevi Camii ve Türbesi Konya',
     short: '13. yüzyıl Konya’sının önde gelen âlim ve mutasavvıflarından Sadreddîn Konevî’nin türbesi.',
-    detail: 'Meram Müftülüğü, cami ve türbenin 1274 yılında yapıldığını; Konevî’nin Muhyiddin İbnü’l-Arabî’den eğitim gördüğünü, Konya’daki hanikâhında hadis ilimleri okuttuğunu ve Mevlâna’ya yakınlık duyduğunu aktarır.',
+    detail: 'Cami ve türbe 1274 yılında yapıldı. Konevî, Muhyiddin İbnü’l-Arabî’den eğitim gördü, Konya’daki hanikâhında hadis okuttu, Mevlâna’ya yakınlığıyla bilinir.',
     note: 'Türbe, caminin doğusundaki avludadır.',
     sourceLabel: 'T.C. Diyanet · Meram Müftülüğü',
     sourceUrl: 'https://konya.diyanet.gov.tr/meram/Sayfalar/contentdetail.aspx?ContentId=muftulugumuz&MenuCategory=Kurumsal2'
@@ -113,27 +124,27 @@ window.KONYA_PLACES = [
     address: 'Meram / Konya',
     mapsQuery: 'Hoca Fakih Camii ve Türbesi Konya',
     short: 'Meram’daki tarihî cami ve vakıf eserleri arasında resmî kaynaklarda adı geçen ziyaret noktası.',
-    detail: 'Meram Müftülüğü, Hoca Fakih Camii ve Türbesi’ni ilçedeki tarihî cami ve vakıf eserleri arasında sayar. Aynı resmî içerikte Ahmed Fakih, Selçuklu dönemi Konya’sının büyük âlim ve arifleri arasında anılır.',
-    note: 'Kesin sokak adresi bu sürümde yazılmadı; harita butonu isimle arama açar.',
+    detail: 'Meram Müftülüğü, Hoca Fakih Camii ve Türbesi’ni ilçedeki tarihî cami ve vakıf eserleri arasında sayar.',
+    note: 'Kesin sokak adresi bu turda da doğrulanamadı; harita butonu isimle arama açar.',
     sourceLabel: 'T.C. Diyanet · Meram Müftülüğü',
     sourceUrl: 'https://konya.diyanet.gov.tr/meram/Sayfalar/contentdetail.aspx?ContentId=muftulugumuz&MenuCategory=Kurumsal2'
   },
   {
     id: 'atesbaz',
     name: 'Âteşbâz-ı Velî Türbesi',
-    person: 'İzzetoğlu Şemseddin Yusuf · Âteşbâz-ı Velî',
+    person: 'İzzeddinoğlu Şemseddin Yusuf · Âteşbâz-ı Velî',
     type: 'Türbe',
     area: 'Meram',
     route: 'meram',
     featured: true,
-    locationStatus: 'search',
-    address: 'Meram / Konya',
-    mapsQuery: 'Ateşbaz-ı Veli Türbesi Konya',
-    short: 'Mevlâna’nın aşçısı olarak bilinen Âteşbâz-ı Velî’ye ait türbe.',
-    detail: 'Konya Büyükşehir Belediyesi, Âteşbâz-ı Velî Zaviyesi’nin Meram’da bulunduğunu ve Hz. Mevlâna’nın aşçısı İzzetoğlu Şemseddin Yusuf’a ait olduğunu belirtir.',
-    note: 'Mevlevî mutfak ve hizmet geleneği açısından önemli bir duraktır.',
-    sourceLabel: 'Konya Büyükşehir Belediyesi',
-    sourceUrl: 'https://www.konya.bel.tr/s/turkiye-mevlevihane'
+    locationStatus: 'verified',
+    address: 'Orgeneral Tural Mahallesi, Meram / Konya (Konya Eğitim ve Araştırma Hastanesi arkası, eski Yeni Meram Yolu üzeri)',
+    mapsQuery: 'Ateşbaz-ı Veli Türbesi Meram Konya',
+    short: 'Mevlâna’nın aşçısı olarak bilinen Âteşbâz-ı Velî’ye ait, kimliği ve tarihi en net türbelerden.',
+    detail: 'Kitabesinde ölüm tarihi bile yazılı: 1285 (Recep 684 H). Klasik Selçuklu kümbet mimarisinde, sekizgen gövdeli, kesme taş yapı. Yanındaki zaviye 1897\'de yeniden yapılmış.',
+    note: 'Konya\'da en bakımlı ve en net kimlikli türbelerden biri — "kesin" listenin başında yer alır.',
+    sourceLabel: 'TDV İslam Ansiklopedisi',
+    sourceUrl: 'https://islamansiklopedisi.org.tr/atesbaz-i-veli'
   },
   {
     id: 'cemel-ali',
@@ -147,7 +158,7 @@ window.KONYA_PLACES = [
     address: 'Meram / Konya',
     mapsQuery: 'Cemel Ali Dede Camii ve Türbesi Konya',
     short: 'Mevlâna’nın lalası olarak bilinen Cemel Ali Dede’ye nispet edilen zaviye ve türbe.',
-    detail: 'Konya Büyükşehir Belediyesi kaynağı, yapının Meram’da bulunduğunu, 13. yüzyıla tarihlendirildiğini ve mescit, semahane ile türbeden oluştuğunu belirtir.',
+    detail: '13. yüzyıla tarihlenir, mescit, semahane ve türbeden oluşur.',
     note: 'Günümüzde cami olarak kullanılan tarihî Mevlevî yapılarındandır.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/s/turkiye-mevlevihane'
@@ -155,70 +166,70 @@ window.KONYA_PLACES = [
   {
     id: 'tavusbaba',
     name: 'Tavusbaba Türbesi',
-    person: 'Tavusbaba',
+    person: 'Kimliği meçhul ("Tavus Baba" / "Tavus Ana" — kadın mı erkek mi bile net değil)',
     type: 'Türbe / Cami',
     area: 'Meram · Yorgancı',
     route: 'meram',
     featured: true,
     locationStatus: 'verified',
-    address: 'Yorgancı Mahallesi, Tavusbaba çevresi, Meram / Konya',
+    address: 'Yorgancı Mahallesi, Tavus Baba Sokağı, Hasbey Mescidi’nin (Meram Mescidi) batısındaki tepe, Meram / Konya',
     mapsQuery: 'Tavusbaba Türbesi Konya',
-    short: 'Meram’ın klasik ziyaret duraklarından; cami ve türbe birlikte anılır.',
-    detail: 'Meram Müftülüğü Tavus Baba Cami ve Türbesi’ni ilçedeki tarihî vakıf eserleri arasında sayar. Konya Büyükşehir Belediyesi Tavusbaba Parkı için Yorgancı Mahallesi adresini verir.',
-    note: 'Meram hattının sonuna bırakmak rota açısından pratiktir.',
-    sourceLabel: 'T.C. Diyanet · Meram Müftülüğü',
-    sourceUrl: 'https://konya.diyanet.gov.tr/meram/Sayfalar/contentdetail.aspx?ContentId=muftulugumuz&MenuCategory=Kurumsal2'
+    short: 'Meram\'ın en çok ziyaret edilen türbelerinden; yer kesin, ama içindeki kişi tam bir bilinmez.',
+    detail: '13. yy sonuna tarihleniyor. Kitabe/belge yok. Rivayetlerden biri Tavus\'un Hindistan\'dan gelen bir aşık kadın olduğunu, biri de "Mehmet" adında Hindistan doğumlu bir erkek şeyh olduğunu söylüyor — kaynaklar birbiriyle çelişiyor.',
+    note: 'Yer %100 bulunur, kimlik %100 rivayet — tam senin istediğin "şüpheli ama gidilir" kategorisi.',
+    sourceLabel: 'Konyapedia / Tarih Gezisi',
+    sourceUrl: 'https://www.konyapedia.com/makale/3492/tavus-baba-turbesi'
   },
   {
-    id: 'ebubekir-niksari',
-    name: 'Şeyh Ebubekir Niksârî Türbesi',
-    person: 'Şeyh Ebubekir Niksârî',
-    type: 'Tarihî Türbe',
-    area: 'Konya Merkez',
+    id: 'kalender-baba',
+    name: 'Kalender Baba (Şeyh Ebubekir Niksârî) Türbesi',
+    person: 'Ebubekir Niksârî (Niksarlı kalenderî şeyh)',
+    type: 'Türbe',
+    area: 'Karatay · Kalenderhane',
     route: 'ek',
     featured: false,
-    locationStatus: 'search',
-    address: 'Konya Merkez',
-    mapsQuery: 'Şeyh Ebubekir Niksari Türbesi Konya',
-    short: 'Konya Büyükşehir Belediyesi’nin merkezde bakım ve temizlik yürüttüğü tarihî türbeler arasında yer alır.',
-    detail: 'Büyükşehir Belediyesi’nin tarihî türbelerle ilgili resmî açıklamasında, merkezdeki bakım çalışmalarının başladığı türbeler arasında Şeyh Ebubekir Niksârî Türbesi açıkça sayılır.',
-    note: 'Bu sürümde biyografik ayrıntı eklenmedi; doğrulanmamış bilgi kullanılmadı.',
-    sourceLabel: 'Konya Büyükşehir Belediyesi',
-    sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
+    locationStatus: 'verified',
+    address: 'Kalenderhane Mahallesi, Ankara Caddesi civarı, Karatay / Konya',
+    mapsQuery: 'Kalender Baba Türbesi Ankara Caddesi Konya',
+    short: 'Kimliği kitabeyle doğrulanmış kalenderî şeyhin türbesi; hemen yanındaki Kesikbaş Türbesi\'yle karıştırılmamalı.',
+    detail: '1428 tarihli bir vakfiyeden öğrenilen kayda göre türbe Niksarlı Şeyh Ebubekir\'e ait. Mevlâna, Mesnevî\'de ona övgüyle değinir. Bölge asırlarca "Kalenderhane Mahallesi" adıyla anılmış.',
+    note: 'Önceki listede "Kesikbaş (Kalenderhane)" diye TEK kayıt olarak geçiyordu, bu yanlıştı — ikisi bitişik ama ayrı iki kümbet.',
+    sourceLabel: 'Konyapedia',
+    sourceUrl: 'https://www.konyapedia.com/makale/1646/kalender-baba-turbesi'
   },
   {
-    id: 'kalenderhane',
-    name: 'Kesikbaş (Kalenderhane) Türbesi',
-    person: 'Kesikbaş / Kalenderhane',
-    type: 'Tarihî Türbe',
-    area: 'Konya Merkez',
+    id: 'kesikbas',
+    name: 'Kesikbaş Türbesi',
+    person: 'Meçhul — bir rivayete göre Şems-i Tebrizî’nin kesik başının makamı',
+    type: 'Türbe',
+    area: 'Karatay · Kalenderhane',
     route: 'ek',
     featured: false,
-    locationStatus: 'search',
-    address: 'Konya Merkez',
-    mapsQuery: 'Kesikbaş Kalenderhane Türbesi Konya',
-    short: 'Resmî belediye kaynaklarında merkezdeki tarihî türbeler arasında adı geçer.',
-    detail: 'Konya Büyükşehir Belediyesi, Kesikbaş (Kalenderhane) Türbesi’ni merkezde bakım ve temizlik çalışması yürütülen tarihî türbeler arasında sayar. Kültür Portalı da Kalenderhane Türbesi’ni Konya’nın tarihî eserleri arasında listeler.',
-    note: 'Biyografi ve defin bilgisi kesinleştirilmeden ek açıklama yapılmadı.',
-    sourceLabel: 'Konya Büyükşehir Belediyesi',
-    sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
+    locationStatus: 'verified',
+    address: 'Kalenderhane Mahallesi, Ankara Caddesi No:33, Karatay / Konya',
+    mapsQuery: 'Kesikbaş Türbesi Konya',
+    short: 'Kalender Baba türbesinin hemen yanındaki ikiz kümbet; içindeki kişi tam bir muamma.',
+    detail: 'Onarım kitabelerinde (1878-79 ve 1921-22) yapı "Şems-i Tebrizî Kesikbaş\'ın Makam Türbesi" olarak anılıyor — ama bu, senin listendeki asıl "Şems-i Tebrizî Türbesi" kaydıyla (Şems Parkı) doğrudan çelişen, tamamen ayrı bir rivayet zinciri. Anadolu\'da "Kesikbaş" adlı türbe motifi 14. yy\'da çok yaygın, bu yapı da o döneme tarihleniyor olabilir.',
+    note: 'Yer kesin, kimlik tamamen rivayet — hatta rivayetin kendisi de Şems için verdiğin diğer kayıtla çelişiyor.',
+    sourceLabel: 'Evliyalar.net / Anadolu Selçuklu Mimarisi',
+    sourceUrl: 'https://www.evliyalar.net/kesikbas-turbesi-sems-tebrizi-makami/'
   },
   {
-    id: 'ickaraaslan',
-    name: 'İç Karaaslan Türbesi',
-    person: 'İç Karaaslan',
+    id: 'ic-karaaslan',
+    name: 'İç Karaaslan (Karaaslan) Türbesi',
+    person: 'Necmeddin Karaaslan bin İbrahim (muhtemelen vezir Ziyaeddin Karaaslan)',
     type: 'Tarihî Türbe',
-    area: 'Konya Merkez',
+    area: 'Karatay',
     route: 'ek',
     featured: false,
-    locationStatus: 'search',
-    address: 'Konya Merkez',
-    mapsQuery: 'İç Karaaslan Türbesi Konya',
-    short: 'Konya Büyükşehir Belediyesi’nin tarihî türbe bakım listesinde yer alan merkez duraklarından.',
-    detail: 'Resmî belediye açıklamasında İç Karaaslan Türbesi şehir merkezindeki bakım ve temizlik programında adı geçen türbelerden biridir.',
-    note: 'Kesin biyografik bilgi eklenmedi.',
-    sourceLabel: 'Konya Büyükşehir Belediyesi',
-    sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
+    locationStatus: 'verified',
+    address: 'Şemsitebrizi Mahallesi (eski adıyla İçkaraaslan / İbn-i Şahin Mahallesi), Yeşilgözler Sokak No:5, Karatay / Konya',
+    mapsQuery: 'İç Karaaslan Türbesi Yeşilgözler Sokak Konya',
+    short: 'Kitabesiyle kimliği neredeyse kesinleşmiş, adresi tam bilinen bir Selçuklu türbesi.',
+    detail: 'Kitabede "İbrahim oğlu Karaaslan" yazıyor; araştırmacılar bunun Selçuklu döneminde vezirlik yapan Ziyaeddin Karaaslan olduğunu düşünüyor (kesin değil ama güçlü ihtimal). Mahalle bu zatın adını taşıyor.',
+    note: 'Önceki listede sadece "search" statüsündeydi, adres artık net.',
+    sourceLabel: 'Konyapedia',
+    sourceUrl: 'https://www.konyapedia.com/makale/2663/ic-karaaslan-turbesi'
   },
   {
     id: 'karasungur',
@@ -232,8 +243,8 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Seyfettin Karasungur Türbesi Konya',
     short: 'Konya merkezindeki tarihî türbe envanterinde belediye tarafından adı geçen yapılardan.',
-    detail: 'Konya Büyükşehir Belediyesi’nin merkez türbelerine ilişkin bakım açıklamasında Seyfettin Karasungur Türbesi açıkça listelenir.',
-    note: 'Bu kart yalnızca doğrulanan envanter bilgisini kullanır.',
+    detail: 'Konya Büyükşehir Belediyesi’nin merkez türbelerine ilişkin bakım açıklamasında açıkça listelenir.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
   },
@@ -249,8 +260,8 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Turgutoğlu Türbesi Konya',
     short: 'Belediye bakım listesinde ve Kültür Portalı’nın Konya tarihçesinde adı geçen tarihî türbe.',
-    detail: 'Kültür Portalı Turgutoğulları Türbesi’ni Karamanoğulları dönemi Konya eserleri arasında sayar; Büyükşehir Belediyesi de merkezdeki tarihî türbeler bakım programında Turgutoğlu Türbesi’ni listeler.',
-    note: 'Konumu aç butonu isimle harita araması yapar.',
+    detail: 'Karamanoğulları dönemi Konya eserleri arasında sayılır.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'T.C. Kültür Portalı',
     sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/Konya'
   },
@@ -265,9 +276,9 @@ window.KONYA_PLACES = [
     locationStatus: 'search',
     address: 'Konya Merkez',
     mapsQuery: 'Halka Begüş Türbesi Konya',
-    short: 'Konya Büyükşehir Belediyesi’nin merkez tarihî türbe bakım listesinde adı geçen yapılardan.',
-    detail: 'Resmî belediye açıklamasında Halka Begüş Türbesi, şehir merkezindeki bakım ve temizlik çalışması yürütülen türbeler arasında sayılır.',
-    note: 'Ek tarihî iddia eklenmedi.',
+    short: 'Belediyenin merkez tarihî türbe bakım listesinde adı geçen yapılardan.',
+    detail: 'Şehir merkezindeki bakım ve temizlik çalışması yürütülen türbeler arasında sayılır.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
   },
@@ -282,9 +293,9 @@ window.KONYA_PLACES = [
     locationStatus: 'search',
     address: 'Meram / Konya',
     mapsQuery: 'Şeyh Osman Rumi Türbesi Konya',
-    short: 'Resmî belediye ve Diyanet kaynaklarında tarihî vakıf eserleri arasında adı geçen türbe.',
-    detail: 'Konya Büyükşehir Belediyesi bakım listesinde “Şeyh Osman ve Hasan Rumi Türbesi” adıyla yer alır. Meram Müftülüğü de Şeyh Osman Rumi’yi ilçedeki tarihî vakıf eserleri arasında sayar.',
-    note: 'Harita araması Şeyh Osman Rûmî adıyla açılır.',
+    short: 'Belediye ve Diyanet kaynaklarında tarihî vakıf eserleri arasında adı geçen türbe.',
+    detail: 'Meram Müftülüğü, Şeyh Osman Rumi\'yi ilçedeki tarihî vakıf eserleri arasında sayar.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
   },
@@ -300,8 +311,8 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Tacülvezir Türbesi Konya',
     short: 'Konya’nın tarihî eserleri arasında resmî kaynaklarda adı geçen türbe.',
-    detail: 'Konya İl Müftülüğü şehir tarihçesinde Tâcü’l-Vezir Medresesi ve Türbesi’ni XIII. yüzyıl eserleri arasında sayar. Büyükşehir Belediyesi’nin bakım listesinde de Tâcü’l-Vezir Türbesi yer alır.',
-    note: 'Kartta yalnızca resmî kaynakların açıkça verdiği dönem bilgisi kullanıldı.',
+    detail: 'XIII. yüzyıl eserleri arasında sayılır.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'T.C. Diyanet · Konya İl Müftülüğü',
     sourceUrl: 'https://konya.diyanet.gov.tr/Sayfalar/contentdetail.aspx?ContentId=muftulugumuz&MenuCategory=Kurumsal2'
   },
@@ -316,9 +327,9 @@ window.KONYA_PLACES = [
     locationStatus: 'search',
     address: 'Konya Merkez',
     mapsQuery: 'Emir Nureddin Türbesi Konya',
-    short: 'Konya Büyükşehir Belediyesi’nin merkez türbeleri bakım listesinde adı geçen tarihî yapı.',
-    detail: 'Resmî belediye açıklamasında Emir Nureddin Türbesi, şehir merkezinde bakım ve temizlik yapılan türbeler arasında listelenir.',
-    note: 'Biyografik ayrıntı eklenmedi.',
+    short: 'Belediyenin merkez türbeleri bakım listesinde adı geçen tarihî yapı.',
+    detail: 'Şehir merkezinde bakım ve temizlik yapılan türbeler arasında listelenir.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
   },
@@ -333,9 +344,9 @@ window.KONYA_PLACES = [
     locationStatus: 'search',
     address: 'Konya Merkez',
     mapsQuery: 'Söylemez Türbesi Konya',
-    short: 'Konya Büyükşehir Belediyesi’nin resmî tarihî türbe listesinde adı geçen merkez yapılarından.',
-    detail: 'Büyükşehir Belediyesi’nin merkezde yürüttüğü tarihî türbe bakım programında Söylemez Türbesi adı açıkça geçer.',
-    note: 'Konum haritada isimle aranır.',
+    short: 'Belediyenin resmî tarihî türbe listesinde adı geçen merkez yapılarından.',
+    detail: 'Merkezde yürütülen tarihî türbe bakım programında adı açıkça geçer.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
   },
@@ -351,8 +362,8 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Mursaman Hoca Cihan Türbesi Konya',
     short: 'Belediye kaynaklarında Mursaman (Hoca Cihan) adıyla geçen tarihî türbe.',
-    detail: 'Konya Büyükşehir Belediyesi’nin tarihî türbeler bakım açıklamasında Mursaman (Hoca Cihan) Türbesi şehir merkezindeki ziyaret yapıları arasında listelenir.',
-    note: 'İki ad birlikte kullanılarak harita araması açılır.',
+    detail: 'Şehir merkezindeki ziyaret yapıları arasında listelenir.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'Konya Büyükşehir Belediyesi',
     sourceUrl: 'https://www.konya.bel.tr/haber/tarihi-turbelerde-temizlik-ve-bakim-yapiliyor'
   },
@@ -368,8 +379,8 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Burhaneddin Fakih Türbesi Konya',
     short: 'Kültür Portalı’nın Konya tarihçesinde Karamanoğulları dönemi eserleri arasında sayılır.',
-    detail: 'T.C. Kültür Portalı, Burhaneddin Fakih Türbesi’ni Karamanoğulları döneminde Konya’da yapılan tarihî ve kültürel eserler arasında listeler.',
-    note: 'Bu kartta kişiye dair ek biyografik iddia kullanılmadı.',
+    detail: 'Karamanoğulları döneminde Konya’da yapılan tarihî eserler arasında listelenir.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'T.C. Kültür Portalı',
     sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/Konya'
   },
@@ -385,8 +396,8 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Siyavuş Veli Türbesi Konya',
     short: 'Kültür Portalı’nın Konya tarihçesinde Karamanoğulları dönemi eserleri arasında adı geçer.',
-    detail: 'T.C. Kültür Portalı, Siyavuş Velî Türbesi’ni Karamanoğulları döneminde Konya’da yapılan tarihî ve kültürel eserler arasında listeler.',
-    note: 'Konumu isimle harita araması üzerinden açılır.',
+    detail: 'Karamanoğulları döneminde Konya’da yapılan tarihî eserler arasında listelenir.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'T.C. Kültür Portalı',
     sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/Konya'
   },
@@ -402,10 +413,27 @@ window.KONYA_PLACES = [
     address: 'Konya Merkez',
     mapsQuery: 'Şeyh Halili Türbesi Konya',
     short: 'Kültür Portalı’nın Konya tarihçesinde Osmanlı dönemi mimarî eserleri arasında adı geçen türbe.',
-    detail: 'T.C. Kültür Portalı, Şeyh Halili Türbesi’ni Konya’daki Osmanlı dönemi mimarî eserlerinden biri olarak sayar.',
-    note: 'Biyografik bilgi kesinleştirilmeden eklenmedi.',
+    detail: 'Konya’daki Osmanlı dönemi mimarî eserlerinden biri olarak sayılır.',
+    note: 'Bu turda adres doğrulanamadı; sadece isim teyitli.',
     sourceLabel: 'T.C. Kültür Portalı',
     sourceUrl: 'https://www.kulturportali.gov.tr/turkiye/Konya'
+  },
+  {
+    id: 'musalla-peygamberler',
+    name: '14 Peygamber Rivayeti (Musalla Mezarlığı)',
+    person: 'İsmi bilinenler: Cağdun, İklis, Mihran, Merih — 8 tanesinin ismi meçhul',
+    type: 'Rivayet / Genel Mezarlık Alanı',
+    area: 'Karatay · Musalla',
+    route: 'rivayet',
+    featured: false,
+    locationStatus: 'legend-only',
+    address: 'Musalla Mezarlığı, Konya — TEK NOKTA YOK, tüm mezarlık alanı için genel bir rivayet',
+    mapsQuery: 'Musalla Mezarlığı Konya',
+    short: 'Konya’da 14 peygamberin yaşadığı/yattığı rivayeti var, ama gidip bulabileceğin işaretli tek bir mezar YOK.',
+    detail: 'Yerel yazarlar (Selçuk Es, Ahmet Çelik vb.) Konya\'da 14 peygamberin medfun olduğunu iddia ediyor. Bunların yalnızca 4\'ünün ismi biliniyor ve hepsi de sadece "Musalla Mezarlığı yakınında" olduğu söyleniyor — kitabe, tabela ya da başka bir belge yok. Diğer 8\'inin ismi bile bilinmiyor. Bu iddia tarihi belgeyle değil, sözlü rivayet ve yerel ansiklopedilerle destekleniyor.',
+    note: 'DÜRÜST UYARI: Şanlıurfa/Diyarbakır\'daki gibi tek tek tabelalı, ziyaret edilebilir peygamber makamları burada YOK. Sadece genel mezarlık alanını gezip "rivayete göre burada" diyebilirsin — "gidince bulunacak" beklentisi burada karşılanmaz.',
+    sourceLabel: 'TYB Konya / Konya Camilerini Temizleme Derneği',
+    sourceUrl: 'https://www.tybkonya.org.tr/konya-14-peygamberin-diyaridir-2096h.htm'
   }
 ];
 
@@ -423,5 +451,19 @@ window.KONYA_ROUTES = [
     subtitle: 'Konevî’den Tavusbaba’ya',
     ids: ['konevi', 'hoca-fakih', 'atesbaz', 'cemel-ali', 'tavusbaba'],
     mode: 'Araçla daha uygun'
+  },
+  {
+    id: 'ek',
+    title: 'Ek / doğrulaması zayıf duraklar',
+    subtitle: 'Belediye listesinde geçen ama çoğu adres/kimlik detayı eksik türbeler',
+    ids: ['kalender-baba', 'kesikbas', 'ic-karaaslan', 'karasungur', 'turgutoglu', 'halka-begus', 'osman-hasan-rumi', 'taculvezir', 'emir-nureddin', 'soylemez', 'hoca-cihan', 'burhaneddin-fakih', 'siyavus-veli', 'seyh-halili'],
+    mode: 'Karışık'
+  },
+  {
+    id: 'rivayet',
+    title: 'Sadece rivayet — tek nokta yok',
+    subtitle: 'Gidince "bulunacak" bir şey değil, genel bir inanç/anlatı',
+    ids: ['musalla-peygamberler'],
+    mode: 'Bilgi amaçlı'
   }
 ];
