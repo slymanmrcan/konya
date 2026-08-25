@@ -33,7 +33,8 @@
 
   function routeUrl(ids) {
     const routePlaces = ids.map(id => places.find(p => p.id === id)).filter(Boolean);
-    if (routePlaces.length < 2) return '#';
+    if (routePlaces.length === 0) return '#';
+    if (routePlaces.length === 1) return mapsSearchUrl(routePlaces[0].mapsQuery);
     const origin = routePlaces[0].mapsQuery;
     const destination = routePlaces.at(-1).mapsQuery;
     const waypoints = routePlaces.slice(1, -1).map(p => p.mapsQuery).join('|');
@@ -270,7 +271,7 @@
   // PWA Service Worker
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=3').catch(() => {});
     }
   }
 

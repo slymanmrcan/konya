@@ -1,10 +1,10 @@
-const CACHE_NAME = 'konya-rehber-v2';
+const CACHE_NAME = 'konya-rehber-v3';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data.js',
-  './app.js',
+  './styles.css?v=3',
+  './data.js?v=3',
+  './app.js?v=3',
   './manifest.json',
   './icon.svg'
 ];
@@ -25,7 +25,23 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => cached))
+    fetch(event.request)
+      .then((response) => {
+        if (!response.ok) return response;
+        const copy = response.clone();
+        return caches.open(CACHE_NAME)
+          .then((cache) => cache.put(event.request, copy))
+          .catch(() => {})
+          .then(() => response);
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
+      })
   );
 });

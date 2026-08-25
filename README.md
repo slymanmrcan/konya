@@ -7,8 +7,9 @@ https://konya.is-app.com
 
 - `index.html` — sayfa iskeleti
 - `styles.css` — tasarım / responsive görünüm
-- `app.js` — filtreleme, arama, modal, localStorage ziyaret takibi, Google Maps linkleri
+- `app.js` — filtreleme, arama, modal, tema ve Google Maps linkleri
 - `data.js` — tüm ziyaret noktalarının verisi
+- `manifest.json`, `icon.svg`, `sw.js` — PWA ve çevrimdışı kullanım dosyaları
 
 `data.js` bilinçli olarak JSON yerine JavaScript veri dosyasıdır. Böylece siteyi bilgisayarda `index.html` dosyasına çift tıklayarak da açabilirsin; `fetch('places.json')` kullanılsaydı `file://` üzerinde tarayıcı güvenlik kısıtları çıkabilirdi.
 
@@ -16,7 +17,7 @@ https://konya.is-app.com
 
 Herhangi bir static hosting yeterli: Cloudflare Pages, GitHub Pages, Netlify, Vercel veya düz Nginx.
 
-Sunucuda yalnızca bu dört dosyayı aynı dizinde yayınlamak yeterlidir. Build komutu yoktur.
+Sunucuda bu yedi dosyayı aynı dizinde yayınlamak yeterlidir. Build komutu yoktur. Yeni sürümden sonra CDN önbelleğini temizle.
 
 ## Yeni yer eklemek
 

@@ -424,7 +424,7 @@ window.KONYA_PLACES = [
     person: 'İsmi bilinenler: Cağdun, İklis, Mihran, Merih — 8 tanesinin ismi meçhul',
     type: 'Rivayet / Genel Mezarlık Alanı',
     area: 'Karatay · Musalla',
-    route: 'rivayet',
+    route: 'ek',
     featured: false,
     locationStatus: 'legend-only',
     address: 'Musalla Mezarlığı, Konya — TEK NOKTA YOK, tüm mezarlık alanı için genel bir rivayet',
