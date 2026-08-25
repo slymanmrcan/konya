@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Konya merkez ve Meram hattındaki türbeler, din büyüklerinin mezarları ve tarihî ziyaret noktaları için kaynaklı statik rehber." />
+  <meta name="theme-color" content="#12251f" />
+  <title>Konya Ziyaret Rehberi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Konya Ziyaret Rehberi ana sayfa">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>Konya</strong><small>Ziyaret Rehberi</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Ana menü">
+      <a href="#rota">Rotalar</a>
+      <a href="#yerler">Ziyaret noktaları</a>
+      <a href="#notlar">Notlar</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Tema değiştir">◐</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">KONYA · MERKEZDEN MERAM’A</p>
+        <h1>Şehrin <em>manevî hafızasını</em><br />adım adım ziyaret et.</h1>
+        <p class="hero-lead">Türbeler, tarihî mezarlar ve önemli şahsiyetler. Kısa bilgi, kaynak, konum ve ziyaret takibi tek sayfada.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rota">Rotayı başlat</a>
+          <a class="btn btn-ghost" href="#yerler">Tüm noktaları gör</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Rehber özeti">
+        <div class="ornament" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+        <p>Bu rehberde</p>
+        <div class="hero-stat"><strong id="placeCount">—</strong><span>ziyaret noktası</span></div>
+        <div class="hero-stat"><strong id="featuredCount">—</strong><span>ana rota durağı</span></div>
+        <div class="hero-stat"><strong>2</strong><span>hazır rota</span></div>
+        <p class="micro">Biyografik veya konumsal bilgi doğrulanmadığında kart üzerinde açıkça belirtilir.</p>
+      </div>
+    </section>
+
+    <section id="rota" class="routes section-shell">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÖNERİLEN SIRA</p><h2>İki parçalı ziyaret planı</h2></div>
+        <p>İlk rota merkezde yoğun ve yürümeye uygun. İkinci rota Meram yönüne uzanıyor; araçla daha rahat.</p>
+      </div>
+      <div id="routeGrid" class="route-grid"></div>
+    </section>
+
+    <section id="yerler" class="places-section section-shell">
+      <div class="section-heading places-heading">
+        <div><p class="eyebrow">ENVANTER</p><h2>Ziyaret noktaları</h2></div>
+        <div class="progress-card"><span>Ziyaret durumu</span><strong><b id="visitedCount">0</b> / <b id="totalCount">0</b></strong><div class="progress-track"><i id="progressBar"></i></div></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="İsim, bölge veya şahsiyet ara…" autocomplete="off" />
+        </label>
+        <div class="filters" role="group" aria-label="Filtreler">
+          <button class="filter-btn is-active" data-filter="all" type="button">Tümü</button>
+          <button class="filter-btn" data-filter="merkez" type="button">Merkez rotası</button>
+          <button class="filter-btn" data-filter="meram" type="button">Meram rotası</button>
+          <button class="filter-btn" data-filter="ek" type="button">Ek duraklar</button>
+          <button class="filter-btn" data-filter="visited" type="button">Ziyaret ettiklerim</button>
+        </div>
+      </div>
+
+      <div id="placesGrid" class="places-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>Bu filtreyle eşleşen ziyaret noktası bulunamadı.</p>
+    </section>
+
+    <section id="notlar" class="notes section-shell">
+      <div class="note-card note-main">
+        <p class="eyebrow">KULLANIM NOTU</p>
+        <h2>Konumlarda tahmin yok.</h2>
+        <p>Adres açık biçimde doğrulanmışsa kartta adres gösteriliyor. Kesin sokak adresi doğrulanmamış eski türbelerde ise buton Google Maps’te yalnızca yer adını arıyor. Böylece yanlış koordinat üretmek yerine seni güncel harita sonucuna bırakıyor.</p>
+      </div>
+      <div class="note-card">
+        <span class="status verified">Doğrulanmış konum</span>
+        <h3>Adres veya belirgin yer bilgisi var</h3>
+        <p>Resmî kurum veya güvenilir yerel kaynakta konum/adres bilgisi açıkça bulunuyor.</p>
+      </div>
+      <div class="note-card">
+        <span class="status search">Haritada isimle ara</span>
+        <h3>Kesin adres yazılmadı</h3>
+        <p>Türbenin varlığı kaynaklı; fakat bu sürümde sokak seviyesinde adres doğrulanmadı.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <div><strong>Konya Ziyaret Rehberi</strong><p>Statik, backend gerektirmez. İçerikler kaynak bağlantılarıyla birlikte tutulur.</p></div>
+    <a href="#top">Başa dön ↑</a>
+  </footer>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <button id="dialogClose" class="dialog-close" type="button" aria-label="Pencereyi kapat">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
