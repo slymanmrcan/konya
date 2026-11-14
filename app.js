@@ -38,7 +38,8 @@
     const origin = routePlaces[0].mapsQuery;
     const destination = routePlaces.at(-1).mapsQuery;
     const waypoints = routePlaces.slice(1, -1).map(p => p.mapsQuery).join('|');
-    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&waypoints=${encodeURIComponent(waypoints)}`;
+    const waypointsParam = waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : '';
+    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${waypointsParam}`;
   }
 
   // Filtrelenmiş Liste
@@ -49,7 +50,7 @@
       const filterPass = state.filter === 'all' || place.route === state.filter;
       if (!filterPass) return false;
       if (!query) return true;
-      const haystack = `${place.name} ${place.person} ${place.area} ${place.type} ${place.short} ${place.detail} ${place.address}`.toLocaleLowerCase('tr-TR');
+      const haystack = `${place.name} ${place.person} ${place.area} ${place.type} ${place.short} ${place.detail} ${place.note || ''} ${place.address}`.toLocaleLowerCase('tr-TR');
       return haystack.includes(query);
     });
   }
@@ -110,7 +111,7 @@
         <article class="route-card">
           <div class="route-head">
             <div>
-              <h3>0${index + 1}. ${escapeHtml(route.title)}</h3>
+              <h3>${String(index + 1).padStart(2, '0')}. ${escapeHtml(route.title)}</h3>
               <p>${escapeHtml(route.subtitle)}</p>
             </div>
             <span class="route-mode">${escapeHtml(route.mode)}</span>
@@ -126,7 +127,7 @@
           </ol>
 
           <a class="route-btn" href="${routeUrl(route.ids)}" target="_blank" rel="noopener noreferrer">
-            <span>🗺️ Google Maps'te Tüm Rotayı Başlat ↗</span>
+            <span>${steps.length <= 1 ? '📍 Konumu Haritada Gör ↗' : '🗺️ Google Maps\'te Tüm Rotayı Başlat ↗'}</span>
           </a>
         </article>
       `;
@@ -135,24 +136,43 @@
 
   // Filtre Sayılarını Güncelleme
   function updateCounts() {
-    const total = places.length;
-    const countAll = $('#countAll');
-    if (countAll) countAll.textContent = total;
+    const counts = {
+      all: places.length,
+      merkez: places.filter(p => p.route === 'merkez').length,
+      mimari: places.filter(p => p.route === 'mimari').length,
+      meram: places.filter(p => p.route === 'meram').length,
+      ek: places.filter(p => p.route === 'ek').length,
+      cevre: places.filter(p => p.route === 'cevre').length,
+      rivayet: places.filter(p => p.route === 'rivayet').length
+    };
 
-    const countMerkez = $('#countMerkez');
-    if (countMerkez) countMerkez.textContent = places.filter(p => p.route === 'merkez').length;
+    const map = {
+      '#countAll': counts.all,
+      '#countMerkez': counts.merkez,
+      '#countMimari': counts.mimari,
+      '#countMeram': counts.meram,
+      '#countEk': counts.ek,
+      '#countCevre': counts.cevre,
+      '#countRivayet': counts.rivayet
+    };
 
-    const countMeram = $('#countMeram');
-    if (countMeram) countMeram.textContent = places.filter(p => p.route === 'meram').length;
-
-    const countEk = $('#countEk');
-    if (countEk) countEk.textContent = places.filter(p => p.route === 'ek').length;
+    Object.entries(map).forEach(([selector, val]) => {
+      const el = $(selector);
+      if (el) el.textContent = val;
+    });
   }
 
   // Detay Modal Penceresi
   function openDetail(id) {
     const place = places.find(p => p.id === id);
     if (!place || !dialog || !dialogBody) return;
+
+    const hasSafeSourceUrl = /^https?:\/\//i.test(place.sourceUrl || '');
+    const sourceLinkHtml = hasSafeSourceUrl
+      ? `<a class="btn-secondary-link" href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+          <span>🏛️ ${escapeHtml(place.sourceLabel || 'Kaynak')} ↗</span>
+        </a>`
+      : '';
 
     dialogBody.innerHTML = `
       <div class="card-top-row">
@@ -174,9 +194,7 @@
         <a class="btn-primary-link" href="${mapsSearchUrl(place.mapsQuery)}" target="_blank" rel="noopener noreferrer">
           <span>📍 Haritada Aç ↗</span>
         </a>
-        <a class="btn-secondary-link" href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noopener noreferrer">
-          <span>🏛️ Resmî Kaynak ↗</span>
-        </a>
+        ${sourceLinkHtml}
       </div>
     `;
 
@@ -271,7 +289,7 @@
   // PWA Service Worker
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js?v=3').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=6').catch(() => {});
     }
   }
 

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'konya-rehber-v3';
+const CACHE_NAME = 'konya-rehber-v6';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=3',
-  './data.js?v=3',
-  './app.js?v=3',
+  './styles.css?v=6',
+  './data.js?v=6',
+  './app.js?v=6',
   './manifest.json',
   './icon.svg'
 ];

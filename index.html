@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="Konya merkez ve Meram hattındaki türbeler, âlimler ve ziyaret noktaları için sade rehber." />
+  <meta name="description" content="Konya merkez, Meram, tarihî cami ve medreseler ile Sille ve çevre ilçelerdeki türbeler için kapsamlı ziyaret rehberi." />
   <meta name="theme-color" content="#10231c" />
   <title>Konya Ziyaret Rehberi</title>
   
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -49,9 +49,9 @@
     
     <!-- Giriş Başlığı -->
     <section class="hero-section">
-      <p class="eyebrow">KONYA · MERKEZ VE MERAM</p>
+      <p class="eyebrow">KONYA · MERKEZ, MERAM, SİLLE VE İLÇELER</p>
       <h1>Şehrin <em>manevî hafızasını</em> adım adım keşfet.</h1>
-      <p class="hero-sub">Türbeler, tarihî kabirler, âlimler ve mutasavvıflar. Kısa biyografiler ve harita konumları.</p>
+      <p class="hero-sub">Türbeler, Selçuklu medreseleri, tarihî camiler, âlimler ve çevre ilçelerdeki ziyaret durakları. Tarihçe, notlar ve harita konumları.</p>
     </section>
 
     <!-- Arama ve Kategori Filtresi -->
@@ -63,10 +63,13 @@
       </div>
 
       <div class="filter-pills" role="group" aria-label="Kategori filtreleri">
-        <button class="pill-btn is-active" data-filter="all" type="button">Tümü (<span id="countAll">24</span>)</button>
-        <button class="pill-btn" data-filter="merkez" type="button">Merkez Rotası (<span id="countMerkez">5</span>)</button>
-        <button class="pill-btn" data-filter="meram" type="button">Meram Rotası (<span id="countMeram">5</span>)</button>
-        <button class="pill-btn" data-filter="ek" type="button">Ek Duraklar (<span id="countEk">14</span>)</button>
+        <button class="pill-btn is-active" data-filter="all" type="button">Tümü (<span id="countAll">77</span>)</button>
+        <button class="pill-btn" data-filter="merkez" type="button">Merkez (<span id="countMerkez">8</span>)</button>
+        <button class="pill-btn" data-filter="mimari" type="button">Camiler &amp; Medreseler (<span id="countMimari">9</span>)</button>
+        <button class="pill-btn" data-filter="meram" type="button">Meram (<span id="countMeram">8</span>)</button>
+        <button class="pill-btn" data-filter="ek" type="button">Diğer Türbeler (<span id="countEk">44</span>)</button>
+        <button class="pill-btn" data-filter="cevre" type="button">Sille &amp; İlçeler (<span id="countCevre">7</span>)</button>
+        <button class="pill-btn" data-filter="rivayet" type="button">Rivayet (<span id="countRivayet">1</span>)</button>
       </div>
     </section>
 
@@ -74,7 +77,7 @@
     <section id="yerler" class="content-section">
       <div class="section-head">
         <h2>Ziyaret Noktaları</h2>
-        <span id="placesResultCount" class="result-count">24 durak</span>
+        <span id="placesResultCount" class="result-count">77 durak listeleniyor</span>
       </div>
 
       <div id="placesList" class="places-list"></div>
@@ -90,7 +93,7 @@
       <div class="section-head">
         <p class="eyebrow">ÖNERİLEN SIRA</p>
         <h2>Ziyaret Rotaları</h2>
-        <p class="section-desc">Tarihî akış ve yakınlığa göre sıralanmış iki ana gezi planı.</p>
+        <p class="section-desc">Tarihî akış ve bölge yakınlığına göre hazırlanmış gezi rotaları.</p>
       </div>
 
       <div id="routesList" class="routes-list"></div>
@@ -202,7 +205,7 @@
     </div>
   </dialog>
 
-  <script src="data.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

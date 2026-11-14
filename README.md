@@ -25,7 +25,7 @@ Sunucuda bu yedi dosyayı aynı dizinde yayınlamak yeterlidir. Build komutu yok
 
 - `name`
 - `person`
-- `route`: `merkez`, `meram` veya `ek`
+- `route`: `merkez`, `mimari`, `meram`, `ek`, `cevre` veya `rivayet`
 - `mapsQuery`
 - `short`, `detail`, `note`
 - `sourceLabel`, `sourceUrl`
